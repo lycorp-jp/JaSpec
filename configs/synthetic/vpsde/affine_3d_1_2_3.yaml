@@ -1,0 +1,29 @@
+# VP-SDE, affine mixture L^{1+2+3} in D = 3 (Table 7).
+name: vpsde_affine_3d_1_2_3
+model: vpsde
+sde: {beta_min: 0.1, beta_max: 20.0}
+data:
+  distribution: affine
+  kwargs:
+    manifold_dims: [1, 2, 3]
+    ambient_dim: 3
+    affine_projection_type: random-rotation
+    mixture_probs: [0.5, 0.25, 0.25]
+    seed: 111
+    distance_between_modes: 10
+  size: 500000
+  seed: 42
+  standardize: true
+network:
+  type: mlp_unet
+  data_dim: 3
+  hidden_sizes: [1024, 1024, 512, 512, 256, 128]
+  time_embedding_dim: 128
+training: {epochs: 301, batch_size: 2000, shuffle: false, lr: 0.0001, num_checkpoints: 5}
+evaluation:
+  num_points: 500
+  times: {start: 0.001, stop: 0.2, num: 8}
+  exact: {batch_size: 2000, jacobian_mode: jacfwd}
+  slq: {num_probes: 6, num_steps: 5, seed: 42, batch_probes: true, chunk_size: null, psd_relative_tolerance: 0.0001}
+  selection: {epsilon: 0.2, band: absolute, num_thresholds: 81, minimum_side_count: 1.0, smoothing_radius: 1,
+    hill_power: 4}

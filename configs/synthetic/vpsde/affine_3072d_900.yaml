@@ -1,0 +1,36 @@
+# VP-SDE, L^{900} in D = 3072, 32 x 32 RGB UNet (Tables 1 and 2).
+name: vpsde_affine_3072d_900
+model: vpsde
+sde: {beta_min: 0.1, beta_max: 20.0}
+data:
+  distribution: affine
+  kwargs:
+    manifold_dims: [900]
+    ambient_dim: 3072
+    sample_distr: uniform
+    affine_projection_type: random-rotation
+    seed: 111
+    distance_between_modes: 10
+  size: 500000
+  seed: 42
+  standardize: true
+network:
+  type: unet2d
+  image_shape: [3, 32, 32]
+  kwargs:
+    sample_size: 32
+    in_channels: 3
+    out_channels: 3
+    layers_per_block: 2
+    block_out_channels: [128, 256, 256]
+    down_block_types: [DownBlock2D, DownBlock2D, AttnDownBlock2D]
+    up_block_types: [AttnUpBlock2D, UpBlock2D, UpBlock2D]
+    t_factor: 1000
+training: {epochs: 371, batch_size: 500, shuffle: true, lr: 0.0001, num_checkpoints: 5}
+evaluation:
+  num_points: 500
+  times: {start: 0.001, stop: 0.2, num: 8}
+  exact: {batch_size: 1, jacobian_mode: jacfwd}
+  slq: {num_probes: 6, num_steps: 5, seed: 42, batch_probes: false, chunk_size: null, psd_relative_tolerance: 0.0001}
+  selection: {epsilon: 0.2, band: absolute, num_thresholds: 81, minimum_side_count: 1.0, smoothing_radius: 1,
+    hill_power: 4}

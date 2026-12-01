@@ -1,0 +1,93 @@
+{
+  "repository": "https://github.com/layer6ai-labs/dgm_geometry",
+  "commit": "3e4481c3125098de128ffa4b78b299b41675463e",
+  "license": "MIT, Copyright (c) 2024 Layer6 Labs (see LICENSE in this directory)",
+  "unchanged_files": [
+    {
+      "path": "LICENSE",
+      "git_blob_sha1": "4bc442289a05c517c57af77d122c9523967e4887"
+    },
+    {
+      "path": "data/__init__.py",
+      "git_blob_sha1": "aa5a3e06a2e8b2d5ad042f6f47b81474e2e84e19"
+    },
+    {
+      "path": "data/distributions/lid_base.py",
+      "git_blob_sha1": "5a5e7ca116e3f36e047d1d30ebc93e05f8ae7dca"
+    },
+    {
+      "path": "data/distributions/manifold_mixture.py",
+      "git_blob_sha1": "7bd613a6482be964d3ce3c1b79dd759501d22457"
+    },
+    {
+      "path": "data/datasets/lid.py",
+      "git_blob_sha1": "489a4945ed6a8ed4fb4aabbd36fda4539392c7ed"
+    },
+    {
+      "path": "data/datasets/generated.py",
+      "git_blob_sha1": "fdd296b6a00f78fdd214749af135b85b35a3994d"
+    },
+    {
+      "path": "data/transforms/perturbations.py",
+      "git_blob_sha1": "aea0e56e847d03e41fef4ce5e3279120f8f8d8ae"
+    },
+    {
+      "path": "data/transforms/unpack.py",
+      "git_blob_sha1": "293bb836aec859c0db95028bf10a614862de6fea"
+    },
+    {
+      "path": "models/__init__.py",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "models/flows/diffeomorphisms/diffeomorphisms.py",
+      "git_blob_sha1": "d5ebcbdcf8095ef4b2d5535512f1ba825aacad73"
+    },
+    {
+      "path": "models/diffusions/networks.py",
+      "git_blob_sha1": "d5182d637463b328112ac91980f1cc0eea06dd89"
+    },
+    {
+      "path": "models/diffusions/utils.py",
+      "git_blob_sha1": "b479916be1d51a0577256917665780721f4cecc1"
+    },
+    {
+      "path": "models/diffusions/sdes/__init__.py",
+      "git_blob_sha1": "cd3bec7f77007b6bc6fb8d153602d577df6e6db1"
+    },
+    {
+      "path": "models/diffusions/sdes/sdes.py",
+      "git_blob_sha1": "dc742df52e4e3e6f8c070f866890b77c66ad6199"
+    },
+    {
+      "path": "models/diffusions/sdes/utils.py",
+      "git_blob_sha1": "78a74b6b26b38486220f01c45729d3b6f3d89a11"
+    },
+    {
+      "path": "models/diffusions/training/__init__.py",
+      "git_blob_sha1": "1c9a277a323097606b241515df5ce63d405aed42"
+    },
+    {
+      "path": "models/diffusions/training/lightning_diffusion.py",
+      "git_blob_sha1": "6a17633ab4e9e90a8a253726bf83f86b0d440738"
+    },
+    {
+      "path": "models/training/lightning_dgm.py",
+      "git_blob_sha1": "ff063d03e488443a117305dc4b1ef72a9b136365"
+    },
+    {
+      "path": "models/training/lightweight_trainer.py",
+      "git_blob_sha1": "902ae9bf73ef4f8e92c0317f0d2083bdd385fc1a"
+    }
+  ],
+  "reduced_initializers": [
+    "data/datasets/__init__.py",
+    "data/distributions/__init__.py",
+    "data/transforms/__init__.py",
+    "models/diffusions/__init__.py",
+    "models/flows/__init__.py",
+    "models/flows/diffeomorphisms/__init__.py",
+    "models/training/__init__.py"
+  ],
+  "note": "unchanged_files are byte-identical to the upstream commit (same git blob SHA-1). The reduced initializers replace the upstream package initializers and import only the modules kept here."
+}
